@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فني كاميرات مراقبة احترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0f;
+    --dark: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f0ede8;
+    --muted: #7a7a8c;
+    --accent: #1a6fde;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ========== NOISE OVERLAY ========== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--white);
+  }
+
+  .nav-logo .icon-cam {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(26,111,222,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 20% 60%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  /* grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+  }
+
+  /* scanning line animation */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: scanMove 4s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes scanMove {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.35); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* stats bar */
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 70px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 20px 16px;
+    text-align: center;
+    border-left: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .stat:last-child { border-left: none; }
+
+  .stat-num {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 90px 5%; position: relative; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  /* ========== SERVICES ========== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-dim), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+    border-radius: 18px;
+  }
+
+  .service-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.5); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .service-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ========== WHY US ========== */
+  .why-section { background: var(--dark); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .why-items { display: flex; flex-direction: column; gap: 28px; }
+
+  .why-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    min-width: 40px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .why-item:hover .why-num { color: var(--gold); transition: color 0.3s; }
+
+  .why-text h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .why-text p { font-size: 0.9rem; color: var(--muted); }
+
+  .visual-box {
+    position: relative;
+    height: 420px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .visual-box-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+
+  /* camera monitor mockup */
+  .monitor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 80%;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(201,168,76,0.2);
+  }
+
+  .cam-feed {
+    aspect-ratio: 4/3;
+    background: #0d0d14;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cam-feed::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(26,111,222,0.04));
+  }
+
+  .cam-feed::after {
+    content: '';
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 6px; height: 6px;
+    background: #ff4444;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+
+  .cam-feed:nth-child(2)::after { background: var(--gold); animation-delay: 0.5s; }
+  .cam-feed:nth-child(3)::after { background: #44ff88; animation-delay: 1s; }
+  .cam-feed:nth-child(4)::after { background: #ff4444; animation-delay: 0.2s; }
+
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .cam-label {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 0.55rem;
+    color: rgba(201,168,76,0.7);
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .cam-cross {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.12;
+  }
+
+  .cam-cross::before, .cam-cross::after {
+    content: '';
+    position: absolute;
+    background: var(--gold);
+  }
+
+  .cam-cross::before { width: 100%; height: 1px; }
+  .cam-cross::after { width: 1px; height: 100%; }
+
+  .monitor-bar {
+    grid-column: 1 / -1;
+    background: #0d0d14;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 0.6rem;
+    color: var(--muted);
+    font-family: monospace;
+  }
+
+  .rec-badge {
+    background: #ff2222;
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ========== TESTIMONIALS ========== */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.15;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .testi-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 14px;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  .testi-text {
+    font-size: 0.95rem;
+    color: #b0afc4;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* ========== PROCESS ========== */
+  .process-section { background: var(--dark); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    right: 0; left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+  }
+
+  .step {
+    padding: 28px 24px;
+    position: relative;
+    text-align: center;
+  }
+
+  .step-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .step:hover .step-circle {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+    box-shadow: 0 0 24px rgba(201,168,76,0.2);
+  }
+
+  .step-num {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    color: var(--black);
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 0.82rem; color: var(--muted); }
+
+  /* ========== CTA ========== */
+  .cta-section {
+    text-align: center;
+    padding: 100px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+  }
+
+  .cta-box {
+    max-width: 620px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-box h2 { margin-bottom: 16px; }
+
+  .cta-box p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+
+  .cta-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .phone-number {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 60px;
+    padding: 14px 32px;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  .phone-icon { font-size: 1.2rem; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .whatsapp-btn:hover { background: #1ebe5a; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.35); }
+
+  .call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .call-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 32px 5%;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ========== FLOATING CALL BTN ========== */
+  .float-call {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .float-btn {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .float-btn.wa { background: #25D366; color: white; }
+  .float-btn.ph { background: var(--gold); color: var(--black); }
+
+  .float-btn:hover { transform: scale(1.12); }
+
+  .float-tooltip {
+    position: absolute;
+    right: 64px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .float-btn:hover .float-tooltip { opacity: 1; }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    nav { padding: 14px 4%; }
+    .nav-logo span { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .visual-box { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .hero-stats { flex-wrap: wrap; }
+    .stat { min-width: 50%; border-left: none; border-bottom: 1px solid var(--border); }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .float-call { bottom: 16px; left: 16px; }
+    .float-btn { width: 48px; height: 48px; font-size: 1.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .cta-buttons { flex-direction: column; align-items: center; width: 100%; }
+    .whatsapp-btn, .call-btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="icon-cam">📷</div>
+    <span>فني كاميرات المراقبة</span>
+  </div>
+  <a href="tel:538340309" class="nav-cta">
+    📞 اتصل الآن
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="scan-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      خدمات متخصصة ومعتمدة
+    </div>
+    <h1>
+      فني <span class="highlight">كاميرات مراقبة</span><br>
+      احترافي معتمد
+    </h1>
+    <p class="hero-desc">
+      نوفر لك أفضل حلول المراقبة والحماية — من التركيب إلى الصيانة والبرمجة — بأعلى معايير الجودة وخدمة لا تتوقف
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/966538340309" class="btn-primary">💬 واتساب</a>
+      <a href="tel:538340309" class="btn-secondary">📞 اتصل بنا</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">+500</span><span class="stat-label">عميل راضٍ</span></div>
+      <div class="stat"><span class="stat-num">+8</span><span class="stat-label">سنوات خبرة</span></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">دعم فني</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">ضمان العمل</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">خدماتنا</div>
+  <h2>ماذا نقدم لك؟</h2>
+  <p class="section-sub">حلول متكاملة لجميع احتياجاتك في أنظمة المراقبة والحماية</p>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🎥</div>
+      <div class="service-title">تركيب كاميرات المراقبة</div>
+      <div class="service-desc">تركيب احترافي لجميع أنواع الكاميرات — داخلية وخارجية — بضمان كامل على التركيب والأسلاك</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">صيانة وإصلاح الأنظمة</div>
+      <div class="service-desc">تشخيص وإصلاح سريع لأعطال كاميرات المراقبة وأجهزة التسجيل DVR/NVR بأسرع وقت ممكن</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📡</div>
+      <div class="service-title">أنظمة المراقبة عن بُعد</div>
+      <div class="service-desc">برمجة وإعداد نظام المراقبة على هاتفك لتتابع كاميراتك من أي مكان في العالم</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-title">أنظمة المنازل والفلل</div>
+      <div class="service-desc">تصميم وتنفيذ أنظمة مراقبة شاملة للمنازل والفلل مع أعلى مستويات الخصوصية والحماية</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <div class="service-title">أنظمة الشركات والمحلات</div>
+      <div class="service-desc">حلول مراقبة متكاملة للشركات والمحلات التجارية مع أنظمة تسجيل عالية الدقة</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <div class="service-title">تخزين سحابي وشبكي</div>
+      <div class="service-desc">إعداد وتهيئة أنظمة التخزين السحابي والتسجيل الشبكي لحفظ مقاطع المراقبة بأمان</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">لماذا نحن؟</div>
+      <h2>ما يميزنا عن غيرنا</h2>
+      <p class="section-sub">خبرة حقيقية، ودقة في العمل، والتزام بالموعد</p>
+      <div class="why-items reveal">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h3>خبرة تتجاوز 8 سنوات</h3>
+            <p>تجربة واسعة في تركيب وصيانة أنظمة المراقبة لمئات العملاء في القطاعين السكني والتجاري</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h3>ضمان على جميع الأعمال</h3>
+            <p>نقدم ضماناً كاملاً على التركيب والتمديدات مع متابعة ما بعد التسليم لضمان رضاك التام</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h3>دعم فني 24/7</h3>
+            <p>فريق دعم متاح على مدار الساعة للإجابة على استفساراتك وحل أي مشكلة طارئة بسرعة</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h3>أسعار تنافسية وشفافة</h3>
+            <p>لا تكاليف مخفية ولا مفاجآت — سعر واضح من البداية مع أعلى جودة في التنفيذ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="visual-box">
+      <div class="visual-box-inner">
+        <div class="monitor-grid">
+          <div class="cam-feed"><div class="cam-cross"></div><span class="cam-label">CAM-01 ● LIVE</span></div>
+          <div class="cam-feed"><div class="cam-cross"></div><span class="cam-label">CAM-02 ● LIVE</span></div>
+          <div class="cam-feed"><div class="cam-cross"></div><span class="cam-label">CAM-03 ● LIVE</span></div>
+          <div class="cam-feed"><div class="cam-cross"></div><span class="cam-label">CAM-04 ● LIVE</span></div>
+          <div class="monitor-bar">
+            <span class="rec-badge">● REC</span>
+            <span>2025-06-07 &nbsp; 14:32:07</span>
+            <span style="margin-right:auto;color:#44ff88">● نظام فعّال</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div style="text-align:center">
+    <div class="section-label" style="justify-content:center">كيف نعمل</div>
+    <h2>خطوات بسيطة للحصول على خدمتك</h2>
+    <p class="section-sub" style="margin: 0 auto 56px">من أول اتصال حتى التسليم النهائي</p>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-circle">
+        <span class="step-num">1</span>
+        📞
+      </div>
+      <h3>تواصل معنا</h3>
+      <p>اتصل أو راسلنا عبر واتساب وأخبرنا باحتياجك</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">
+        <span class="step-num">2</span>
+        🔍
+      </div>
+      <h3>معاينة مجانية</h3>
+      <p>نزيارك لمعاينة الموقع وتحديد أفضل الحلول المناسبة</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">
+        <span class="step-num">3</span>
+        📋
+      </div>
+      <h3>عرض سعر شفاف</h3>
+      <p>نقدم لك عرضاً تفصيلياً بدون أي تكاليف مخفية</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">
+        <span class="step-num">4</span>
+        🛠️
+      </div>
+      <h3>تنفيذ احترافي</h3>
+      <p>فريق متخصص ينفذ العمل بأعلى معايير الجودة والنظافة</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">
+        <span class="step-num">5</span>
+        ✅
+      </div>
+      <h3>تسليم وضمان</h3>
+      <p>تسليم مع شرح كامل للنظام وضمان مكتوب على العمل</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">آراء العملاء</div>
+  <h2>ماذا يقول عملاؤنا؟</h2>
+  <p class="section-sub">تجارب حقيقية من عملاء وثقوا بنا وأعادوا التعامل معنا</p>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">تعاملت معهم لتركيب كاميرات الفيلا، العمل كان نظيف جداً والكاميرات تشتغل بشكل مثالي. ضبطولي الشاشة على الجوال وشرحولي كل شيء. أنصح فيهم بكل ثقة.</p>
+      <div class="testi-author">
+        <div class="author-avatar">أ</div>
+        <div>
+          <div class="author-name">أحمد الشمري</div>
+          <div class="author-role">صاحب فيلا سكنية</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">ركبولي نظام مراقبة كامل للمحل بأسعار معقولة وجودة عالية. ردود الفعل كانت سريعة جداً وما أضاعوا وقتي. الحمدلله المحل محمي وأنا مرتاح البال.</p>
+      <div class="testi-author">
+        <div class="author-avatar">م</div>
+        <div>
+          <div class="author-name">محمد العنزي</div>
+          <div class="author-role">صاحب محل تجاري</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">خدمة ممتازة وسريعة، صلحوا لي الكاميرات اللي كانت معطلة بنفس اليوم. ما توقعت الأمر يكون بهالسرعة. فعلاً محترفين ويستاهلون كل ثقة.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ن</div>
+        <div>
+          <div class="author-name">نورة الزهراني</div>
+          <div class="author-role">عميلة منزلية</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">تعاملت معهم أكثر من مرة، كل مرة نفس الاحترافية والالتزام. أنصح كل اللي يبي كاميرات مراقبة موثوقة يتصل فيهم مباشرة ما يخسر شي.</p>
+      <div class="testi-author">
+        <div class="author-avatar">س</div>
+        <div>
+          <div class="author-name">سعد الحربي</div>
+          <div class="author-role">مدير شركة</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">اتصلت فيهم الساعة 9 الليل عشان كاميرا معطلة وجاوا نفس اليوم. ماشاء الله الدعم ما ينقطع. هذا اللي يميزهم عن غيرهم صراحة.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ع</div>
+        <div>
+          <div class="author-name">عبدالله القحطاني</div>
+          <div class="author-role">صاحب مستودع</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">من أفضل التجارب اللي مررت فيها في هذا المجال. التركيب كان أنيق والأسلاك مرتبة والأسعار واضحة ومعقولة. شكراً جزيلاً على الخدمة الراقية.</p>
+      <div class="testi-author">
+        <div class="author-avatar">خ</div>
+        <div>
+          <div class="author-name">خالد المطيري</div>
+          <div class="author-role">عميل سكني</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-box reveal">
+    <div class="section-label" style="justify-content:center">تواصل معنا</div>
+    <h2>جاهزين لخدمتك الآن 🎯</h2>
+    <p>لا تتردد في التواصل معنا — استفساراتك وراحتك أولويتنا على مدار الساعة</p>
+    <div class="cta-contact">
+      <div class="phone-number">
+        <span class="phone-icon">📱</span>
+        538 340 309
+      </div>
+      <div class="cta-buttons">
+        <a href="https://wa.me/966538340309" class="whatsapp-btn">
+          💬 واتساب
+        </a>
+        <a href="tel:538340309" class="call-btn">
+          📞 اتصل مباشرة
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="icon-cam" style="background:var(--gold);width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;">📷</div>
+    فني كاميرات المراقبة
+  </div>
+  <p>جميع الحقوق محفوظة © 2025 &nbsp;|&nbsp; متخصصون في تركيب وصيانة أنظمة المراقبة</p>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-call">
+  <a href="https://wa.me/966538340309" class="float-btn wa">
+    💬
+    <span class="float-tooltip">واتساب</span>
+  </a>
+  <a href="tel:538340309" class="float-btn ph">
+    📞
+    <span class="float-tooltip">اتصل الآن</span>
+  </a>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = window.scrollY > 50
+      ? 'rgba(201,168,76,0.2)'
+      : 'var(--border)';
+  });
+</script>
+</body>
+</html>
